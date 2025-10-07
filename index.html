@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توثيق الحسابات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fffc00, #ff0084);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #000;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .welcome {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px 20px;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            margin: 10px 0;
+        }
+        
+        .btn-primary {
+            background: #fffc00;
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            background: #e6e400;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+            text-align: center;
+        }
+        
+        .form-control:focus {
+            border-color: #fffc00;
+            outline: none;
+        }
+        
+        .select-country {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            background: white;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-right: 4px solid #fffc00;
+            text-align: center;
+        }
+        
+        .card-list {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 2px dashed #ffc107;
+        }
+        
+        .card-item {
+            background: white;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .page {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .success, .checking {
+            color: #000;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الصفحة الرئيسية -->
+        <div id="homePage" class="page">
+            <div class="header">
+                <div class="logo">📸</div>
+                <div class="welcome">مرحباً بك</div>
+            </div>
+            <div class="content">
+                <p style="text-align: center; margin-bottom: 20px; color: #666;">
+                    يمكنك توثيق حسابك من هنا
+                </p>
+                <button class="btn btn-primary" onclick="showPage('verifyPage')">توثيق الحساب</button>
+                <button class="btn btn-secondary" onclick="showAdminPanel()">الطلبات (للمشرفين)</button>
+            </div>
+        </div>
+
+        <!-- صفحة التحقق -->
+        <div id="verifyPage" class="page hidden">
+            <div class="header">
+                <div class="logo">📝</div>
+                <div class="welcome">معلومات التوثيق</div>
+            </div>
+            <div class="content">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" class="form-control" placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-group">
+                    <label for="fullname">الاسم الكامل</label>
+                    <input type="text" id="fullname" class="form-control" placeholder="أدخل الاسم الكامل">
+                </div>
+                <div class="form-group">
+                    <label for="content">المحتوى</label>
+                    <textarea id="content" class="form-control" rows="3" placeholder="صف المحتوى الذي تريد توثيقه"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="country">الدولة</label>
+                    <select id="country" class="select-country">
+                        <option value="">اختر الدولة</option>
+                        <option value="SA">السعودية</option>
+                        <option value="KW">الكويت</option>
+                        <option value="QA">قطر</option>
+                        <option value="BH">البحرين</option>
+                        <option value="YE">اليمن</option>
+                        <option value="PS">فلسطين</option>
+                        <option value="JO">الأردن</option>
+                        <option value="EG">مصر</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="showPage('sawaPage')">تأكيد ومتابعة</button>
+                <button class="btn btn-secondary" onclick="showPage('homePage')">رجوع</button>
+            </div>
+        </div>
+
+        <!-- صفحة سوا -->
+        <div id="sawaPage" class="page hidden">
+            <div class="header">
+                <div class="logo">💳</div>
+                <div class="welcome">دفع رسوم التوثيق</div>
+            </div>
+            <div class="content">
+                <div class="instructions">
+                    <h3>الرسوم: 230 ﷼</h3>
+                    <p>قم بشراء بطاقة سوا بقيمة 230 ﷼</p>
+                    <p>من الراجحي أو لايك كارد أو أي موقع موثوق</p>
+                    <p>وأدخل رقم البطاقة أدناه</p>
+                </div>
+                <div class="form-group">
+                    <label>رقم بطاقة السوا:</label>
+                    <input type="text" id="sawaCardNumber" class="form-control" placeholder="أدخل رقم البطاقة هنا">
+                </div>
+                <button class="btn btn-primary" onclick="submitSawaCard()">تأكيد الإرسال</button>
+                <button class="btn btn-secondary" onclick="showPage('verifyPage')">رجوع</button>
+            </div>
+        </div>
+
+        <!-- صفحة جارِ التحقق -->
+        <div id="checkingPage" class="page hidden">
+            <div class="header">
+                <div class="logo">⏳</div>
+                <div class="welcome">جارِ التحقق</div>
+            </div>
+            <div class="content checking">
+                <p>جارِ التحقق من البطاقة</p>
+                <p>وسيتم توثيق حسابك تلقائياً</p>
+                <p>يرجى الانتظار...</p>
+                <p style="margin-top:15px; font-weight:bold; color:#ff0084;">
+                    الوقت المتبقي: <span id="countdown">03:00:00</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- صفحة النجاح -->
+        <div id="successPage" class="page hidden">
+            <div class="header">
+                <div class="logo">✅</div>
+                <div class="welcome">تم الاستلام</div>
+            </div>
+            <div class="content">
+                <div class="success">
+                    <p>تم استلام البطاقة بنجاح!</p>
+                    <p>تم توثيق حسابك بنجاح ✅</p>
+                </div>
+                <button class="btn btn-primary" onclick="showPage('homePage')">العودة للرئيسية</button>
+            </div>
+        </div>
+
+        <!-- لوحة التحكم -->
+        <div id="adminPanel" class="page hidden">
+            <div class="header">
+                <div class="logo">🔧</div>
+                <div class="welcome">لوحة التحكم - بطاقات سوا</div>
+            </div>
+            <div class="content">
+                <h3 style="text-align:center;margin-bottom:20px;">البطاقات المستلمة</h3>
+                <div class="card-list">
+                    <div id="receivedCards">
+                        <div style="text-align:center;color:#666;padding:20px;">
+                            لا توجد بطاقات مستلمة بعد
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="showPage('homePage')">رجوع للرئيسية</button>
+                <button class="btn btn-primary" onclick="clearAllCards()">مسح جميع البطاقات</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let receivedCards = [];
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+            document.getElementById(pageId).classList.remove('hidden');
+            if (pageId === 'adminPanel') displayReceivedCards();
+        }
+
+        function submitSawaCard() {
+            const sawaCardNumber = document.getElementById('sawaCardNumber').value.trim();
+            if (!sawaCardNumber) return alert('يرجى إدخال رقم بطاقة السوا');
+            if (!/^\d+$/.test(sawaCardNumber)) return alert('يرجى إدخال أرقام فقط');
+            saveCard(sawaCardNumber);
+            showPage('checkingPage');
+            startCountdown(10800);
+            document.getElementById('sawaCardNumber').value = '';
+        }
+
+        function startCountdown(seconds) {
+            const countdown = document.getElementById('countdown');
+            const timer = setInterval(() => {
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    showPage('successPage');
+                    return;
+                }
+                seconds--;
+                const h = String(Math.floor(seconds / 3600)).padStart(2, '0');
+                const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+                const s = String(seconds % 60).padStart(2, '0');
+                countdown.textContent = `${h}:${m}:${s}`;
+            }, 1000);
+        }
+
+        function saveCard(cardNumber) {
+            receivedCards.push({
+                number: cardNumber,
+                date: new Date().toLocaleString('ar-SA'),
+                amount: 230
+            });
+            localStorage.setItem('receivedCards', JSON.stringify(receivedCards));
+        }
+
+        function displayReceivedCards() {
+            const container = document.getElementById('receivedCards');
+            const savedCards = localStorage.getItem('receivedCards');
+            if (savedCards) receivedCards = JSON.parse(savedCards);
+            if (!receivedCards.length) {
+                container.innerHTML = '<div style="text-align:center;color:#666;padding:20px;">لا توجد بطاقات مستلمة بعد</div>';
+                return;
+            }
+            container.innerHTML = receivedCards.map((c,i)=>`
+                <div class="card-item">
+                    <strong>البطاقة ${i+1}:</strong> ${c.number}<br>
+                    <small>المبلغ: ${c.amount} ﷼</small><br>
+                    <small>التاريخ: ${c.date}</small>
+                </div>`).join('');
+        }
+
+        function clearAllCards() {
+            if (confirm('هل أنت متأكد من مسح جميع البطاقات؟')) {
+                receivedCards = [];
+                localStorage.removeItem('receivedCards');
+                displayReceivedCards();
+                alert('تم مسح جميع البطاقات');
+            }
+        }
+
+        function showAdminPanel() {
+            const password = prompt('أدخل رمز المشرف:');
+            if (password === '1111') showPage('adminPanel');
+            else alert('رمز غير صحيح');
+        }
+
+        window.onload = () => {
+            const saved = localStorage.getItem('receivedCards');
+            if (saved) receivedCards = JSON.parse(saved);
+        };
+    </script>
+</body>
+</html>
